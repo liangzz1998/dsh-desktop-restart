@@ -1,0 +1,4 @@
+# dsh-desktop-restart — DSH bundle patch
+- insert:
+    - id: dsh-desktop-restart
+      name: dsh-desktop-restart

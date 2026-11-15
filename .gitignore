@@ -1,0 +1,8 @@
+# 本机状态，不进仓库
+.asar-patch-backup.json
+
+# 依赖与产物
+node_modules/
+*.log
+Thumbs.db
+.DS_Store
