@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 0.1.2 — 2026-12-14
+
+- **适配 DSH 0.3.0-rc.1**：`ready` 分支改成 `readyCookie().then(...)`，原来那条锚点失效（`apply` 报「找不到锚点」）。新增 `EDITS_030` 锚点集合，脚本按源码里有没有 `readyCookie()` 自动选择；`apply / status / revert`、备份文件和握手逻辑都不变。
+- **验证**：0.3.0-rc.1 上 `apply` 成功（`main.js` 1,042,548 → 1,043,372 字节），抽出来的新文件 `node --check` 通过；重启后 `restart_dsh` 干跑显示「主进程补丁握手：已收到（DSH 0.3.0-rc.1）」，托盘「重启 DeepSeek Harness」恢复。
+
 ## 0.1.1 — 2026-11-22
 
 - **验证**：DSH 升级到 **0.2.2-rc.5** 后，升级包把 `app.asar` 整包替换，补丁失效（托盘项消失，`restart_dsh` 退回兜底通道）。重跑一次 `打补丁.cmd` 即恢复，`status` 显示「已打」，重启后握手重新出现。

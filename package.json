@@ -1,6 +1,6 @@
 {
   "name": "dsh-desktop-restart",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "让 Agent 自己重启 DeepSeek Harness 桌面端：restart_dsh 工具 + 托盘「重启」菜单补丁。",
   "type": "module",
   "main": "lib/index.js",

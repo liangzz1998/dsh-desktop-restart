@@ -95,6 +95,16 @@ const EDITS = [
   ],
 ]
 
+/** DSH 0.3.0-rc.1 把 ready 分支改成 readyCookie().then(...)，ready 那条锚点随版本变化。 */
+const EDITS_030 = EDITS.map((entry, index) => index !== 2 ? entry : [
+  '\t\t\t\t\tinjections: message.injections,\n\t\t\t\t\tauthenticationCookie\n\t\t\t\t});',
+  '\t\t\t\t\tinjections: message.injections,\n\t\t\t\t\tauthenticationCookie\n\t\t\t\t});\n'
+    + '\t\t\t\tchild.send({\n'
+    + '\t\t\t\t\ttype: "desktop-restart-capable",\n'
+    + '\t\t\t\t\tversion: app.getVersion()\n'
+    + '\t\t\t\t}, () => {});',
+])
+
 function sha256(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex')
 }
@@ -185,7 +195,9 @@ function apply() {
     }
 
     let patched = original.toString('utf8')
-    for (const [anchor, replacement] of EDITS) {
+    // 0.3.0-rc.1 之后的 ready 分支带 readyCookie()，换成对应的锚点集合
+    const edits = patched.includes('readyCookie()') ? EDITS_030 : EDITS
+    for (const [anchor, replacement] of edits) {
       const first = patched.indexOf(anchor)
       if (first < 0) throw new Error(`找不到锚点（DSH 版本可能变了）：${JSON.stringify(anchor.slice(0, 60))}...`)
       if (patched.indexOf(anchor, first + 1) >= 0) throw new Error(`锚点出现多次，拒绝打补丁：${JSON.stringify(anchor.slice(0, 60))}...`)
